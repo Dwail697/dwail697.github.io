@@ -24,6 +24,18 @@ body{margin:0;background:radial-gradient(120% 80% at 50% 0%,var(--bg2),var(--bg)
 .disp b{font:700 clamp(44px,13vw,58px)/1 "Barlow Condensed",sans-serif;letter-spacing:.04em;color:var(--glow);text-shadow:0 0 14px rgba(170,220,255,.55)}
 h1{margin:22px 0 4px;text-align:center;font:700 clamp(32px,9vw,42px)/1.05 "Barlow Condensed",sans-serif;letter-spacing:.02em;text-wrap:balance}
 .rule{display:block;width:44px;height:2px;margin:14px auto 22px;background:var(--line)}
+.car{position:relative}
+.role{margin:6px 0 0;text-align:center;font:600 clamp(15px,4.4vw,18px)/1 "Barlow Condensed",sans-serif;letter-spacing:.32em;text-indent:.32em;color:var(--glow);opacity:.85}
+.helmet{position:absolute;left:14px;top:14px;width:56px;height:56px;animation:drop .9s cubic-bezier(.2,1.4,.4,1) both,float 3.2s ease-in-out .9s infinite}
+.helmet svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 6px 10px rgba(0,0,0,.45))}
+.helmet .d{animation:dglow 2.4s ease-in-out infinite}
+.helmet .shine{animation:shine 3.6s ease-in-out 1.2s infinite}
+@keyframes drop{0%{transform:translateY(-40px) rotate(-25deg);opacity:0}100%{transform:none;opacity:1}}
+@keyframes float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-4px) rotate(-4deg)}}
+@keyframes dglow{0%,100%{fill:#0a1a33}50%{fill:#1f5fb0}}
+@keyframes shine{0%,60%{transform:translateX(-40px)}100%{transform:translateX(70px)}}
+.disp{width:min(200px,56%)}
+@media (max-width:380px){.helmet{width:48px;height:48px;left:10px;top:10px}}
 .btns{list-style:none;margin:0;padding:0;display:grid;gap:12px}
 .b{display:flex;align-items:center;gap:14px;min-height:64px;padding:10px 14px 10px 10px;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid var(--line);color:var(--ink);text-decoration:none;transition:background .2s,border-color .2s,transform .15s}
 .b:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.25)}
@@ -46,11 +58,26 @@ h1{margin:22px 0 4px;text-align:center;font:700 clamp(32px,9vw,42px)/1.05 "Barlo
 <body>
 <main class="wrap">
 <section class="car" aria-label="Contact card">
+  <div class="helmet" aria-hidden="true">
+    <svg viewBox="0 0 64 64">
+      <defs>
+        <linearGradient id="hg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#c9d3e2"/></linearGradient>
+        <clipPath id="hc"><path d="M10 42C10 26 19 14 32 14s22 12 22 28z"/></clipPath>
+      </defs>
+      <path d="M10 42C10 26 19 14 32 14s22 12 22 28z" fill="url(#hg)"/>
+      <path d="M28 14.4h8V40h-8z" fill="#e4eaf3" clip-path="url(#hc)"/>
+      <g clip-path="url(#hc)"><g transform="skewX(-20)"><rect class="shine" x="0" y="10" width="9" height="36" fill="rgba(255,255,255,.8)"/></g></g>
+      <path d="M4 42h56a3 3 0 0 1 0 6H4a3 3 0 0 1 0-6z" fill="#ffffff"/>
+      <path d="M4 46h56" stroke="#b7c2d3" stroke-width="2"/>
+      <text class="d" x="32" y="37" text-anchor="middle" font-family="Barlow Condensed, Arial, sans-serif" font-weight="700" font-size="17" fill="#0a1a33">D</text>
+    </svg>
+  </div>
   <div class="disp" aria-hidden="true">
     <svg viewBox="0 0 24 24" fill="#dff3ff"><path d="M12 4l8 10h-5v6h-6v-6H4z"/></svg>
     <b>DB</b>
   </div>
   <h1>DWAIL BA-AWAIDHAIN</h1>
+  <p class="role">FIELD SUPPORT</p>
   <span class="rule"></span>
 <ul class="btns">
   <li><a class="b" href="https://wa.me/966566250071" target="_blank" rel="noopener">
